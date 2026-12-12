@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light dark;
+  --accent-light: #4f46e5;
+  --accent-dark: #818cf8;
+  --scrollbar-track: light-dark(#f1f5f9, #0f172a);
+  --scrollbar-thumb: light-dark(#cbd5e1, #334155);
+  accent-color: light-dark(var(--accent-light), var(--accent-dark));
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.card {
+  @apply rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs transition-[border-color,box-shadow,transform] duration-200 dark:border-slate-800/90 dark:bg-slate-900/90;
+}
+
+.card-interactive {
+  @apply rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs transition-[border-color,box-shadow,transform] duration-200 hover:border-indigo-300 hover:shadow-md dark:border-slate-800/90 dark:bg-slate-900/90 dark:hover:border-indigo-500/50;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card-interactive:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.btn {
+  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-xs transition-[background-color,box-shadow,scale] duration-150 hover:bg-indigo-500 hover:shadow-sm disabled:pointer-events-none disabled:opacity-50 dark:bg-indigo-500 dark:hover:bg-indigo-400;
+}
+
+.btn-secondary {
+  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-xs transition-[background-color,border-color,scale] duration-150 hover:border-slate-300 hover:bg-slate-100 disabled:pointer-events-none disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-700;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(button, .btn, .btn-secondary):active:not(:disabled) {
+    scale: 0.98;
+  }
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid light-dark(#4f46e5, #818cf8);
+  outline-offset: 3px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+dialog::backdrop {
+  background: rgb(2 6 23 / 0.6);
+  backdrop-filter: blur(4px);
+}

@@ -1,0 +1,151 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/client"
+}
+datasource db {
+  provider = "sqlite"
+}
+enum Role {
+  STUDENT
+  ADMIN
+}
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(STUDENT)
+  createdAt    DateTime @default(now())
+  attempts     TestAttempt[]
+  answers      UserAnswer[]
+  bookmarks    Bookmark[]
+  progress     UserProgress[]
+  achievements Achievement[]
+  leaderboard  Leaderboard?
+  reports      QuestionReport[]
+}
+model Subject {
+  id          String         @id @default(cuid())
+  name        String         @unique
+  slug        String         @unique
+  description String
+  topics      Topic[]
+  progress    UserProgress[]
+}
+model Topic {
+  id        String     @id @default(cuid())
+  name      String
+  subjectId String
+  subject   Subject    @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  questions Question[]
+  @@unique([subjectId, name])
+}
+model Question {
+  id            String     @id @default(cuid())
+  topicId       String
+  topic         Topic      @relation(fields: [topicId], references: [id])
+  text          String
+  explanation   String
+  concept       String
+  difficulty    Difficulty
+  marks         Float      @default(1)
+  negativeMarks Float      @default(0)
+  published     Boolean    @default(false)
+  options       QuestionOption[]
+  answers       UserAnswer[]
+  bookmarks     Bookmark[]
+  reports       QuestionReport[]
+  tests         Test[]
+  @@index([topicId, difficulty, published])
+}
+model QuestionOption {
+  id         String       @id @default(cuid())
+  questionId String
+  question   Question     @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  label      String
+  text       String
+  isCorrect  Boolean      @default(false)
+  answers    UserAnswer[]
+  @@unique([questionId, label])
+}
+model Test {
+  id          String        @id @default(cuid())
+  title       String
+  durationMin Int
+  questions   Question[]
+  attempts    TestAttempt[]
+}
+model TestAttempt {
+  id          String       @id @default(cuid())
+  userId      String
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  testId      String
+  test        Test         @relation(fields: [testId], references: [id])
+  startedAt   DateTime     @default(now())
+  submittedAt DateTime?
+  score       Float        @default(0)
+  maxScore    Float        @default(0)
+  timeSpent   Int          @default(0)
+  answers     UserAnswer[]
+  @@index([userId, submittedAt])
+}
+model UserAnswer {
+  id         String          @id @default(cuid())
+  userId     String
+  user       User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  questionId String
+  question   Question        @relation(fields: [questionId], references: [id])
+  optionId   String?
+  option     QuestionOption? @relation(fields: [optionId], references: [id])
+  attemptId  String?
+  attempt    TestAttempt?    @relation(fields: [attemptId], references: [id])
+  isCorrect  Boolean
+  createdAt  DateTime        @default(now())
+  @@index([userId, createdAt])
+}
+model Bookmark {
+  userId     String
+  questionId String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  @@id([userId, questionId])
+}
+model UserProgress {
+  userId    String
+  subjectId String
+  attempted Int     @default(0)
+  correct   Int     @default(0)
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subject   Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  @@id([userId, subjectId])
+}
+model Achievement {
+  id       String   @id @default(cuid())
+  userId   String
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  code     String
+  earnedAt DateTime @default(now())
+  @@unique([userId, code])
+}
+model Leaderboard {
+  userId String @id
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  xp     Int    @default(0)
+  @@index([xp])
+}
+model QuestionReport {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  questionId String
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  reason     String
+  resolved   Boolean  @default(false)
+  createdAt  DateTime @default(now())
+}

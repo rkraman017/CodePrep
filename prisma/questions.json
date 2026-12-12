@@ -1,0 +1,200 @@
+[
+  [
+    "DSA",
+    "Searching",
+    "EASY",
+    "What is the worst-case time complexity of binary search?",
+    ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+    1,
+    "Each step halves the search range."
+  ],
+  [
+    "DSA",
+    "Stacks",
+    "EASY",
+    "Which structure follows Last In, First Out?",
+    ["Queue", "Stack", "Heap", "Graph"],
+    1,
+    "A stack removes the most recently added item first."
+  ],
+  [
+    "DSA",
+    "Sorting",
+    "MEDIUM",
+    "What is the worst-case time of quicksort?",
+    ["O(n)", "O(n log n)", "O(n^2)", "O(log n)"],
+    2,
+    "Repeatedly bad pivots give very unbalanced partitions."
+  ],
+  [
+    "Operating Systems",
+    "Deadlock",
+    "MEDIUM",
+    "Which is NOT a necessary condition for deadlock?",
+    ["Mutual exclusion", "Hold and wait", "Preemption", "Circular wait"],
+    2,
+    "Deadlock needs NO preemption."
+  ],
+  [
+    "Operating Systems",
+    "Scheduling",
+    "EASY",
+    "Which scheduling algorithm uses a time quantum?",
+    ["FCFS", "SJF", "Round Robin", "Priority"],
+    2,
+    "Round Robin gives each process a fixed time slice."
+  ],
+  [
+    "DBMS",
+    "Normalization",
+    "MEDIUM",
+    "Which normal form removes partial dependencies?",
+    ["1NF", "2NF", "3NF", "BCNF"],
+    1,
+    "2NF requires non-key attributes to depend on the whole candidate key."
+  ],
+  [
+    "DBMS",
+    "Transactions",
+    "EASY",
+    "What does the A in ACID stand for?",
+    ["Availability", "Atomicity", "Accuracy", "Association"],
+    1,
+    "A transaction happens completely or not at all."
+  ],
+  [
+    "Computer Networks",
+    "Transport Layer",
+    "EASY",
+    "Which protocol is connection-oriented?",
+    ["UDP", "IP", "TCP", "ICMP"],
+    2,
+    "TCP sets up a connection with a handshake."
+  ],
+  [
+    "Computer Networks",
+    "Application Layer",
+    "EASY",
+    "What is the default port for HTTPS?",
+    ["21", "80", "25", "443"],
+    3,
+    "HTTPS uses port 443."
+  ],
+  [
+    "OOP",
+    "Polymorphism",
+    "EASY",
+    "Method overriding is an example of which polymorphism?",
+    ["Compile-time", "Runtime", "Parametric", "Ad hoc only"],
+    1,
+    "The method is chosen from the object's type at run time."
+  ],
+  [
+    "Java Programming",
+    "Strings",
+    "MEDIUM",
+    "In Java, what does == compare for two String objects?",
+    ["Contents", "Length", "References", "Hash codes only"],
+    2,
+    "Use equals() to compare contents."
+  ],
+  [
+    "Python Programming",
+    "Data Types",
+    "EASY",
+    "Which Python type is immutable?",
+    ["list", "dict", "set", "tuple"],
+    3,
+    "A tuple's elements cannot be reassigned."
+  ],
+  [
+    "Python Programming",
+    "Output",
+    "EASY",
+    "What does print(len({1, 2, 2, 3})) output?",
+    ["4", "3", "2", "Error"],
+    1,
+    "A set keeps only unique values."
+  ],
+  [
+    "C Programming",
+    "Pointers",
+    "EASY",
+    "Which operator gives the address of a variable?",
+    ["*", "&", "->", "%"],
+    1,
+    "The & operator returns the address."
+  ],
+  [
+    "C++ Programming",
+    "Memory",
+    "EASY",
+    "Which operator releases memory allocated with new?",
+    ["free", "remove", "delete", "release"],
+    2,
+    "new is paired with delete."
+  ],
+  [
+    "JavaScript",
+    "Types",
+    "EASY",
+    "What does typeof null return?",
+    ["\"null\"", "\"undefined\"", "\"object\"", "\"boolean\""],
+    2,
+    "This is a long-standing language quirk."
+  ],
+  [
+    "React.js",
+    "Hooks",
+    "EASY",
+    "Which hook adds local state to a function component?",
+    ["useEffect", "useState", "useMemo", "useRef"],
+    1,
+    "useState returns a value and its setter."
+  ],
+  [
+    "SQL and Database Queries",
+    "Clauses",
+    "MEDIUM",
+    "Which clause filters groups after GROUP BY?",
+    ["WHERE", "ORDER BY", "HAVING", "LIMIT"],
+    2,
+    "HAVING applies to grouped results."
+  ],
+  [
+    "Git and GitHub",
+    "Commands",
+    "EASY",
+    "Which command records staged changes?",
+    ["git add", "git commit", "git push", "git init"],
+    1,
+    "git commit saves the staged snapshot."
+  ],
+  [
+    "Linux and Unix",
+    "Commands",
+    "EASY",
+    "Which command changes file permissions?",
+    ["chown", "chmod", "ls", "grep"],
+    1,
+    "chmod changes the mode bits."
+  ],
+  [
+    "REST APIs",
+    "HTTP Methods",
+    "MEDIUM",
+    "Which HTTP method is not idempotent by definition?",
+    ["GET", "PUT", "DELETE", "POST"],
+    3,
+    "Repeating a POST may create several resources."
+  ],
+  [
+    "Software Testing",
+    "Techniques",
+    "EASY",
+    "Testing without knowledge of internal code is called?",
+    ["White-box", "Black-box", "Unit", "Static"],
+    1,
+    "Black-box testing checks behaviour from outside."
+  ]
+]
