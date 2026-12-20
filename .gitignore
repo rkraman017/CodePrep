@@ -1,5 +1,20 @@
 node_modules
 .next
+.netlify
 .env
 src/generated
 prisma/*.db*
+
+# Build and temporary files
+build-log.txt
+*.log
+*.tsbuildinfo
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Database files
+prisma/*.db
+prisma/*.db-journal

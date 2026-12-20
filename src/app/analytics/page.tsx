@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Target } from "lucide-react";
 import { getActiveUser } from "@/lib/user";
 import { db } from "@/lib/db";
+import { AccuracyChart } from "@/components/accuracy-chart";
 
 export const dynamic = "force-dynamic";
 
@@ -99,42 +100,25 @@ export default async function Page() {
           {sections.map(({ title, rows }) => (
             <section key={title} className="card space-y-4">
               <h2 className="font-semibold">{title}</h2>
-              <div className="space-y-3.5">
-                {rows.map((r) => {
-                  const barColor =
-                    r.pct >= 75
-                      ? "bg-emerald-500"
-                      : r.pct >= 50
-                        ? "bg-amber-500"
-                        : "bg-rose-500";
-                  return (
-                    <div key={r.name} className="space-y-1.5">
-                      <div className="flex items-center justify-between gap-2 text-sm">
-                        <span className="font-medium">{r.name}</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs text-slate-500 dark:text-slate-400">
-                            {r.correct}/{r.total} ({r.pct}%)
-                          </span>
-                          {r.slug && r.pct < 75 && (
-                            <Link
-                              href={`/practice?subject=${r.slug}`}
-                              className="text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
-                            >
-                              Practice
-                            </Link>
-                          )}
-                        </div>
-                      </div>
-                      <div className="h-2.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-                        <div
-                          className={`h-full rounded-full transition-[width] duration-300 ${barColor}`}
-                          style={{ width: `${r.pct}%` }}
-                        />
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
+              <AccuracyChart rows={rows} />
+              {rows.some((r) => r.slug && r.pct < 75) && (
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                  <span className="text-slate-500 dark:text-slate-400">
+                    Weak areas:
+                  </span>
+                  {rows
+                    .filter((r) => r.slug && r.pct < 75)
+                    .map((r) => (
+                      <Link
+                        key={r.name}
+                        href={`/practice?subject=${r.slug}`}
+                        className="font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+                      >
+                        {r.name}
+                      </Link>
+                    ))}
+                </div>
+              )}
             </section>
           ))}
         </div>
